@@ -28,8 +28,6 @@ h1{font:400 clamp(20px,3.2vw,32px)/1.3 Chonburi,serif;margin:0}
 #digits small{display:block;font:600 clamp(13px,1.6vw,17px)/1.3 "Bai Jamjuree",sans-serif;color:#cfe6df}
 #digits.word{font-size:min(12vw,15vh,100px);line-height:1.4}
 #sub{margin:6px 0 0}
-#try{pointer-events:auto;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fb9b5;padding:0 14px;text-shadow:inherit}
-#try:disabled{visibility:hidden}
 #last{position:absolute;inset:0;display:grid;place-items:center;font:400 min(60vw,56vh)/1 Chonburi,serif;color:#ffe9df;pointer-events:none;opacity:.92}
 #last:empty{display:none}
 form{position:absolute;inset:auto 0 0;padding:20px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;background:linear-gradient(#071a1e00,#071a1e 45%)}
@@ -51,18 +49,18 @@ form button,form input{pointer-events:auto}
 input::placeholder{color:#a5c3c2;opacity:1;font-weight:400}
 :focus-visible{outline:3px solid #ffb3c3;outline-offset:2px}
 .me :focus-visible{outline-offset:-3px}
-@media(max-height:560px){form{flex-direction:row;justify-content:center;gap:16px;padding-top:10px}.me{width:auto;flex:0 1 380px}#fire{width:64px;height:64px;font-size:14px}#fire svg{display:none}.clock{top:14px}#sub{display:none}#try{position:absolute;left:14px;bottom:0}}
+@media(max-height:560px){form{flex-direction:row;justify-content:center;gap:16px;padding-top:10px}.me{width:auto;flex:0 1 380px}#fire{width:64px;height:64px;font-size:14px}#fire svg{display:none}.clock{top:14px}#sub{display:none}}
 [hidden]{display:none!important}
 .top{gap:6px}#who{display:flex;gap:6px;align-items:center;font-size:18px;min-height:44px}
 .top .ic:not([aria-pressed])::after{content:none}.top .ic[aria-expanded=true]{background:#d9f0e6;color:#0b2127}
-#try,#share{padding:0}#try{text-shadow:none;position:relative;inset:auto}#toast{position:absolute;top:62px;right:14px;max-width:calc(100% - 28px);overflow-wrap:anywhere;padding:8px 12px;border-radius:10px;background:#d9f0e6;color:#0b2127;font-weight:600}#toast:empty{display:none}
+#share{padding:0}#toast{position:absolute;top:62px;right:14px;max-width:calc(100% - 28px);overflow-wrap:anywhere;padding:8px 12px;border-radius:10px;background:#d9f0e6;color:#0b2127;font-weight:600}#toast:empty{display:none}
 h1{font-size:clamp(16px,2vw,22px)}#digits{font-size:min(13vw,15vh,104px)}#digits.word{font-size:min(11vw,14vh,92px)}
 form{min-height:118px;justify-content:center}#kinds button{width:48px}#kinds svg{margin:0 auto}
 @media(max-height:560px){form{min-height:92px}#fire svg{display:block}}
 </style></head><body>
 <main>
 <canvas id="cv" role="img" aria-label="ผาหล่มสักยามค่ำคืน แตะท้องฟ้าเพื่อยิงพลุ แตะพื้นเพื่อเดิน"></canvas>
-<div class="top"><p id="who" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg><span id="count">1</span></p><button type="button" class="ic" id="try" aria-label="ซ้อมนับ 10 วินาที" title="ซ้อมนับ 10 วินาที"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></button><button type="button" class="ic" id="music" aria-pressed="false" aria-label="เพลง" title="เพลง"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button type="button" class="ic" id="snd" aria-pressed="false" aria-label="เสียงพลุ" title="เสียงพลุ"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button><button type="button" class="ic" id="chat" aria-label="ชื่อและคำอวยพร" title="ชื่อและคำอวยพร" aria-expanded="false" aria-controls="me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button><button type="button" class="ic" id="share" aria-label="ชวนเพื่อน" title="ชวนเพื่อน"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.700 10.500l6.600-4M8.700 13.500l6.600 4"/></svg></button><span id="toast" role="status"></span></div>
+<div class="top"><p id="who" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg><span id="count">1</span></p><button type="button" class="ic" id="music" aria-pressed="false" aria-label="เพลง" title="เพลง"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button type="button" class="ic" id="snd" aria-pressed="false" aria-label="เสียงพลุ" title="เสียงพลุ"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button><button type="button" class="ic" id="chat" aria-label="ชื่อและคำอวยพร" title="ชื่อและคำอวยพร" aria-expanded="false" aria-controls="me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button><button type="button" class="ic" id="share" aria-label="ชวนเพื่อน" title="ชวนเพื่อน"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.700 10.500l6.600-4M8.700 13.500l6.600 4"/></svg></button><span id="toast" role="status"></span></div>
 <div class="clock"><h1 id="head">นับถอยหลังปีใหม่</h1><div id="digits" role="timer"></div><p id="sub">แตะฟ้าเพื่อยิงพลุ</p></div>
 <div id="last" aria-live="assertive"></div>
 <form id="bar">
@@ -174,37 +172,38 @@ document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.susp
 
 /* ---------- fireworks: every position is a function of time ---------- */
 let shells=[];const RISE=calm?0:.85;
-function launch(fx,x,y,k,col,seed){
+function launch(fx,x,y,k,col,seed,wait=0){
   if(shells.length>70)shells.shift();
   const r=rng(seed),P=[],n=shells.length>25?46:86;
   for(let i=0;i<n;i++){let a=r()*TAU,s=Math.sqrt(r())*.95+.08,vx=Math.cos(a)*s,vy=Math.sin(a)*s;
     if(k===2){a=i/n*TAU;vx=Math.sin(a)**3*.95;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/17}
     if(k===3){a=i/n*TAU;s=i%3?1:.5;vx=Math.cos(a)*s;vy=Math.sin(a)*s*.86}
     P.push([vx,vy,r()<.24?6:col,.75+r()*.35])}
-  shells.push({fx,x,y,k,col,P,t0:performance.now(),hit:false})}
+  shells.push({fx,x,y,k,col,P,t0:performance.now()+wait,hit:false})}
 function drawShell(s,now){
-  let t=(now-s.t0)/1000;const X=s.x*W,Y=s.y*G;
+  let t=(now-s.t0)/1000;if(t<0)return true;const X=s.x*W,Y=s.y*G;
   if(t<RISE){const q=1-(1-t/RISE)**2,p=Math.max(0,q-.09),x0=s.fx*W;c.strokeStyle='#ffe9d0';c.lineWidth=2;c.beginPath();c.moveTo(x0+(X-x0)*p,G+(Y-G)*p);c.lineTo(x0+(X-x0)*q,G+(Y-G)*q);c.stroke();return true}
   t-=RISE;if(!s.hit){s.hit=true;boom(.6+Math.random()*.4)}
   const life=s.k===1?3:2;if(t>life)return false;
   const R=S*(s.k===1?.23:.26),drag=2.4,gr=S*(s.k===1?.075:.035);
   if(t<.35&&!calm){const f=c.createRadialGradient(X,Y,0,X,Y,R*1.5);f.addColorStop(0,COL[s.col]+'66');f.addColorStop(1,COL[s.col]+'00');c.globalAlpha=1-t/.35;c.fillStyle=f;c.fillRect(X-R*1.5,Y-R*1.5,R*3,R*3)}
   const te=calm?.9:t,tail=Math.max(0,te-(s.k===1?.34:.13)),e1=1-Math.exp(-drag*te),e0=1-Math.exp(-drag*tail);
-  for(let i=0;i<=6;i++){ // one path per colour
+  for(const i of[s.col,6]){ // one path per colour
     let any=false;c.beginPath();
     for(const p of s.P)if(p[2]===i&&t<life*p[3]){any=true;c.moveTo(X+p[0]*R*e0,Y+p[1]*R*e0+gr*tail*tail);c.lineTo(X+p[0]*R*e1,Y+p[1]*R*e1+gr*te*te)}
     if(any){c.globalAlpha=Math.max(0,1-(t/life)**2);c.strokeStyle=COL[i];c.lineWidth=Math.max(1.5,S*.0034);c.stroke()}}
   c.globalAlpha=1;return true}
 
 /* ---------- people ---------- */
-const me={n:text(store.get('name'),16)||'นักเดินป่า '+(10+Math.floor(Math.random()*90)),c:Math.floor(Math.random()*6),x:.3+Math.random()*.5,m:'',mt:0,fw:[]};
+const me={n:text(store.get('name'),16)||'นักเดินป่า '+(10+Math.floor(Math.random()*90)),c:Math.floor(Math.random()*6),x:.08+Math.random()*.8,m:'',mt:0,fw:[]};
 const folk=new Map();let room=null,shot=0,kind=0;
 const mine={id:'me',me:true,p:me,x:me.x,said:0,row:1};
 function send(f){room?.presence(f).catch(()=>{})}
 function hash(s){let h=0;for(const q of s)h=h*31+q.charCodeAt(0)|0;return Math.abs(h)}
+let talk=1;
 function person(f,now){
   const goal=clamp(f.p.x,.04,.92),d=goal-f.x;f.x=calm?goal:f.x+clamp(d,-.006,.006);
-  const walk=Math.abs(d)>.004&&!calm,u=Math.max(30,S*.062),x=f.x*W,y=G+4+(f.x<.78?f.row*u*.3:0)-(walk?Math.abs(Math.sin(now/90))*3:0),col=COL[clamp(Math.round(f.p.c),0,6)];
+  const walk=Math.abs(d)>.004&&!calm,u=Math.max(26,S*.062*(folk.size>50?.74:folk.size>18?.86:1)),x=f.x*W,y=G+4+(f.x<.78?f.row*u*.3:0)-(walk?Math.abs(Math.sin(now/90))*3:0),col=COL[clamp(Math.round(f.p.c),0,6)];
   c.fillStyle='rgba(2,10,12,.6)';c.beginPath();c.ellipse(x,y,u*.32,u*.07,0,0,TAU);c.fill();
   c.strokeStyle='#28454d';c.lineWidth=u*.13;c.lineCap='round';const st=walk?Math.sin(now/90)*u*.1:0;
   c.beginPath();c.moveTo(x-u*.09,y-u*.32);c.lineTo(x-u*.1+st,y-u*.05);c.moveTo(x+u*.09,y-u*.32);c.lineTo(x+u*.1-st,y-u*.05);c.stroke();
@@ -219,13 +218,13 @@ function person(f,now){
   const name=text(f.p.n,16)||'นักเดินป่า';
   if(f.me){c.fillStyle='#f0587a';c.beginPath();c.ellipse(x,y+2,u*.3,3,0,0,TAU);c.fill()}
   if(!/^นักเดินป่า( \d+)?$/.test(name)&&(f.me||folk.size<30))label(name,y+14,'',f.me?'#ffc2cf':'#dcebe6','600 13px "Bai Jamjuree",sans-serif');
-  if(f.said&&now-f.said<14000){const m=text(f.p.m,40);if(m)label(m,y-u*1.18-16-f.row*20,'#fff4ee','#3b1420','600 15px "Bai Jamjuree",sans-serif')}
+  if(f.said>=talk&&now-f.said<14000){const m=text(f.p.m,40);if(m)label(m,y-u*1.18-16-f.row*20,'#fff4ee','#3b1420','600 15px "Bai Jamjuree",sans-serif')}
 }
 function shoot(x,y){
   const now=performance.now();if(now-shoot.last<110)return;shoot.last=now;if(!hinted){hinted=true;store.set('hint','1')}
   const f={i:++shot,x:+clamp(x,.03,.97).toFixed(3),y:+clamp(y,.06,.8).toFixed(3),k:kind,c:Math.floor(Math.random()*6),s:Math.floor(Math.random()*1e9)};
-  launch(mine.x,f.x,f.y,f.k,f.c,f.s);me.fw=[...me.fw,f].slice(-8);send({fw:me.fw})}
-shoot.last=0;let hinted=store.get('hint')==='1';
+  launch(mine.x,f.x,f.y,f.k,f.c,f.s);born.set(f.i,now);born.delete(f.i-9);me.fw=[...me.fw,f].filter(s=>now-(born.get(s.i)??-1e9)<3000).slice(-6);send({fw:me.fw})}
+shoot.last=0;const born=new Map();let hinted=store.get('hint')==='1';
 const randomShot=()=>shoot(.1+Math.random()*.8,.12+Math.random()*.42);
 function walkTo(x){me.x=+clamp(x,.04,.92).toFixed(3);send({x:me.x})}
 cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/W,y=e.clientY-b.top;document.activeElement?.blur?.();y>G-H*.04?walkTo(x):shoot(x,y/G)});
@@ -248,19 +247,25 @@ function openRoom(){
   const others=new Map(),dec=new TextDecoder();let state={},cb=()=>{},conn=()=>{},timer=0,lastSent=0;
   const live=()=>links.some(l=>l.connected);
   const tell=()=>cb({peers:[...others].map(([peer,o])=>({peer,sameTab:false,kind:'viewer',presence:o.p}))});
-  const push=()=>{clearTimeout(timer);timer=0;lastSent=Date.now();const s=JSON.stringify(state);for(const l of links)if(l.connected)l.publish(ROOM+id,s)};
-  const soon=ms=>{if(!timer)timer=setTimeout(push,ms)};
-  const links=BROKERS.map(u=>{const l=mqtt.connect(u,{clientId:'pk'+id,keepalive:20,reconnectPeriod:3000,connectTimeout:15000,queueQoSZero:false,will:{topic:ROOM+id,payload:'',qos:0,retain:false}});
-    l.on('connect',()=>{l.subscribe(ROOM+'+',()=>push());conn()});l.on('close',()=>conn());l.on('error',()=>{});
+  // Traffic is kept flat as the crowd grows: slower heartbeats, wider batching, one subscription.
+  const crowdN=()=>others.size+1,beatS=()=>Math.max(5,Math.round(crowdN()*.2)),gap=()=>Math.max(150,crowdN()*8);
+  let news=false;
+  const push=()=>{clearTimeout(timer);timer=0;lastSent=Date.now();const{fw,...rest}=state,s=JSON.stringify({...rest,...(news?{fw}:{}),b:beatS()});news=false;for(const l of links)if(l.connected)l.publish(ROOM+id,s)};
+  let due=0;const soon=ms=>{const at=Date.now()+ms;if(timer&&at>=due)return;clearTimeout(timer);due=at;timer=setTimeout(push,ms)};
+  const tune=()=>{const n=crowdN(),up=links.filter(l=>l.connected);links.forEach(l=>{const want=l.connected&&(l===up[0]||(l.on2?n<30:n<20));if(want!==!!l.on2){l.on2=want;if(l.connected)want?l.subscribe(ROOM+'+'):l.unsubscribe(ROOM+'+')}})};
+  const links=BROKERS.map(u=>{const l=mqtt.connect(u,{clientId:'pk'+id,keepalive:20,resubscribe:false,reconnectPeriod:3000+Math.random()*3000,connectTimeout:15000,queueQoSZero:false,will:{topic:ROOM+id,payload:'',qos:0,retain:false}});
+    l.on('connect',()=>{l.on2=false;tune();push();conn()});l.on('close',()=>{l.on2=false;tune();conn()});l.on('error',()=>{});
     l.on('message',(t,b)=>{const who=t.slice(ROOM.length);if(who===id||!/^[0-9a-f]{16}$/.test(who)||b.length>4096)return;
       if(!b.length)return; // one broker lost them; the timeout below decides
       let p;try{p=JSON.parse(dec.decode(b))}catch{return}if(!p||typeof p!=='object'||Array.isArray(p))return;
-      const o=others.get(who);if(!o){if(others.size>=80)return;soon(200+Math.random()*600)} // greet newcomers
+      if(p.bye){if(others.delete(who))tell();return}
+      const o=others.get(who);if(!o){if(others.size>=250)return;soon(200+Math.random()*(600+others.size*100))} // greet newcomers
       if(o&&!(p.v>=o.p.v)){o.at=Date.now();return} // late copy from the slower broker
       others.set(who,{p,at:Date.now()});tell()});return l});
-  setInterval(()=>{if(Date.now()-lastSent>4000)push();let gone=false;for(const[k,o]of others)if(Date.now()-o.at>14000){others.delete(k);gone=true}if(gone)tell()},1000);
+  setInterval(()=>{if(Date.now()-lastSent>beatS()*1000-Math.random()*900)push();tune();let gone=false;for(const[k,o]of others)if(Date.now()-o.at>clamp(o.p.b??5,5,60)*3000+3000){others.delete(k);gone=true}if(gone)tell()},1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)push()});
-  return{connected:live,presence:async f=>{state={...state,...f,v:(state.v||0)+1};soon(Math.max(0,150-(Date.now()-lastSent)))},onPeers:f=>{cb=f},onConnection:f=>{conn=f;f()}}}
+  addEventListener('pagehide',()=>{for(const l of links)if(l.connected)l.publish(ROOM+id,'{"bye":1}')});
+  return{connected:live,presence:async f=>{state={...state,...f,v:(state.v||0)+1};if(f.fw)news=true;soon(Math.max(0,gap()-(Date.now()-lastSent)))},onPeers:f=>{cb=f},onConnection:f=>{conn=f;f()}}}
 $('share').onclick=async()=>{const url=location.href.split('#')[0];
   try{if(navigator.share)return await navigator.share({title:document.title,text:'มาเคาต์ดาวน์บนผาหล่มสักด้วยกัน',url});await navigator.clipboard.writeText(url);$('toast').textContent='คัดลอกลิงก์แล้ว';setTimeout(()=>$('toast').textContent='',2000)}
   catch(e){if(e.name!=='AbortError')$('toast').textContent=url}};
@@ -274,7 +279,7 @@ function meet(peers){
     if(!f){f={id:q.peer,p,x:clamp(p.x??.5,.04,.92),said:0,mt:0,seen:Math.max(0,...fw.map(s=>s.i)),row:hash(q.peer)%3};folk.set(q.peer,f)}
     f.p={x:.5,c:0,...p};
     if(Number.isFinite(p.mt)&&p.mt!==f.mt){f.mt=p.mt;f.said=performance.now()}
-    for(const s of fw)if(s.i>f.seen){f.seen=s.i;launch(f.x,clamp(s.x,.03,.97),clamp(s.y,.06,.8),clamp(Math.round(s.k),0,3),clamp(Math.round(s.c),0,5),clamp(s.s,0,1e9)|0)}}
+    let wait=0;for(const s of fw)if(s.i>f.seen){f.seen=s.i;launch(f.x,clamp(s.x,.03,.97),clamp(s.y,.06,.8),clamp(Math.round(s.k),0,3),clamp(Math.round(s.c),0,5),clamp(s.s,0,1e9)|0,wait);wait+=140}}
   for(const k of folk.keys())if(!here.has(k))folk.delete(k);
   crowd()}
 (async()=>{let r=null;try{r=openRoom()}catch{}
@@ -283,31 +288,29 @@ function meet(peers){
   r.onPeers(e=>meet(e.peers),bad);r.onConnection(crowd)})();
 
 /* ---------- the clock: midnight in Thailand (UTC+7) ---------- */
-const TH=7*36e5,SHOW=90;let drill=0,beat=-1,face='';
+const TH=7*36e5,SHOW=90;let beat=-1,face='';
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function digits(s,word){if(face===s)return;face=s;const d=$('digits');d.className=word?'word':'';d.replaceChildren(...(word?[s]:s.split(':').flatMap((p,i)=>{const e=document.createElement('span'),c=document.createElement('b');
   for(const q of p){const n=document.createElement('i');n.textContent=q;e.append(n)}c.textContent=':';return i?[c,e]:[e]})))}
 function tick(){
   const now=Date.now(),l=new Date(now+TH),y=l.getUTCFullYear(),jan=l.getUTCMonth()===0&&l.getUTCDate()<=2;
   let start=jan?Date.UTC(y,0,1)-TH:Date.UTC(y+1,0,1)-TH,year=jan?y:y+1;
-  if(drill&&now>drill+25e3)drill=0;
-  if(drill)start=drill;
   const left=Math.ceil((start-now)/1000);
   if(left>0){const d=Math.floor(left/86400),z=n=>String(n).padStart(2,'0');
-    put($('head'),drill?'ซ้อม':d?`อีก ${d} วัน ถึงปีใหม่ ${year+543}`:`ปีใหม่ ${year+543}`);
+    put($('head'),d?`อีก ${d} วัน ถึงปีใหม่ ${year+543}`:`ปีใหม่ ${year+543}`);
     digits(z(Math.floor(left/3600)%24)+':'+z(Math.floor(left/60)%60)+':'+z(left%60));
     put($('sub'),hinted?'':'แตะฟ้ายิงพลุ แตะพื้นเดิน');put($('last'),left<=10?String(left):'');beat=-1}
-  else{put($('last'),'');put($('head'),drill?'ซ้อม':`ภูกระดึง ${year+543}`);digits('สวัสดีปีใหม่',true);put($('sub'),'');
+  else{put($('last'),'');put($('head'),`ภูกระดึง ${year+543}`);digits('สวัสดีปีใหม่',true);put($('sub'),'');
     const b=Math.floor((now-start)/450); // seeded by time, so every screen gets the same show
-    if(b!==beat&&b*.45<(drill?20:SHOW)){beat=b;const r=rng(year*1000+b),n=b%8===0?4:1;for(let i=0;i<n;i++)launch(.1+r()*.75,.08+r()*.84,.1+r()*.5,Math.floor(r()*4),Math.floor(r()*6),Math.floor(r()*1e9))}}
-  $('try').disabled=!!drill||(!drill&&left<60&&left>-SHOW)}
-$('try').onclick=()=>{drill=Date.now()+10e3;tick()};
+    if(b!==beat&&b*.45<SHOW){beat=b;const r=rng(year*1000+b),n=b%8===0?4:1;for(let i=0;i<n;i++)launch(.1+r()*.75,.08+r()*.84,.1+r()*.5,Math.floor(r()*4),Math.floor(r()*6),Math.floor(r()*1e9))}}
+}
 tick();setInterval(tick,100);
 
 function frame(now){
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(back,0,0);
   c.setTransform(dpr,0,0,dpr,0,0);c.lineCap='round';c.globalCompositeOperation='lighter';shells=shells.filter(s=>drawShell(s,now));
   c.globalCompositeOperation='source-over';c.setTransform(1,0,0,1,0,0);c.drawImage(front,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+  const says=[...folk.values()].map(f=>f.said).filter(Boolean).sort((a,b)=>b-a);talk=says.length>7?says[6]:1; // newest seven wishes
   for(const f of[...folk.values()].sort((a,b)=>a.row-b.row))person(f,now);person(mine,now);
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);

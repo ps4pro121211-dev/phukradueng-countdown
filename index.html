@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>เคาต์ดาวน์ภูกระดึง</title>
-<meta name="claude:search" content="A Thai New Year countdown set at night on the Lom Sak cliff at Phu Kradueng. People tap the sky to launch fireworks, tap the ground to walk, and see everyone else who has the page open as campers with names, wishes and fireworks of their own. A shared fireworks show runs at midnight Thailand time. Also: virtual New Year party, multiplayer fireworks, เคาต์ดาวน์ปีใหม่ ยิงพลุ.">
+<meta name="claude:search" content="A Thai New Year countdown set at night on the Lom Sak cliff at Phu Kradueng. People tap the sky to launch fireworks, tap the ground to walk, and see everyone else who has the page open as campers with names, wishes and fireworks of their own. Soft music-box music plays. A shared fireworks show runs at midnight Thailand time. Also: virtual New Year party, multiplayer fireworks, เคาต์ดาวน์ปีใหม่ ยิงพลุ.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;600&family=Chonburi&display=swap">
 <style>
@@ -24,7 +24,7 @@ h1{font:400 clamp(20px,3.4vw,34px)/1.3 Chonburi,serif;margin:0}
 form{background:#0b2127;padding:12px 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .g{display:flex;gap:4px}
 button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid #3d6b70;background:#143640;color:inherit;padding:0 13px}
-button{cursor:pointer;font-weight:600;white-space:nowrap}
+button{cursor:pointer;font-weight:600;white-space:nowrap;flex:none}
 button:hover{background:#1d4a55}
 button[aria-pressed=true]{background:#d9f0e6;color:#0b2127;border-color:#d9f0e6}
 #fire{background:#f0587a;border-color:#f0587a;color:#21040c;padding:0 22px}
@@ -32,7 +32,7 @@ button[aria-pressed=true]{background:#d9f0e6;color:#0b2127;border-color:#d9f0e6}
 input::placeholder{color:#a5c3c2;opacity:1}
 #name{width:132px}#msg{width:210px}
 :focus-visible{outline:3px solid #ffb3c3;outline-offset:2px}
-@media(max-width:640px){form{padding-inline:12px;gap:6px}.kinds{width:100%}.kinds button{flex:1;padding:0 4px}#fire{flex:1}.me{width:100%}#name{flex:2;width:0}#msg{flex:3;width:0}}
+@media(max-width:640px){form{padding-inline:12px;gap:6px}.kinds{width:100%}.kinds button{flex:1;padding:0 4px}#fire{flex:1;padding:0 6px}#bar>button{padding-inline:9px}.me{width:100%}#name{flex:2;width:0}#msg{flex:3;width:0}}
 @media(max-height:560px){form{flex-wrap:nowrap;overflow-x:auto;justify-content:start}.g,form>button{flex:none;width:auto}#name{width:110px;flex:none}#msg{width:170px;flex:none}.clock{top:44px}}
 </style></head><body>
 <main>
@@ -44,7 +44,8 @@ input::placeholder{color:#a5c3c2;opacity:1}
 <form id="bar">
 <div class="g kinds" id="kinds" role="group" aria-label="แบบพลุ"></div>
 <button type="button" id="fire">ยิงพลุ</button>
-<button type="button" id="snd" aria-pressed="false">เสียง</button>
+<button type="button" id="music" aria-pressed="false">เพลง</button>
+<button type="button" id="snd" aria-pressed="false">เสียงพลุ</button>
 <button type="button" id="try">ซ้อมนับ 10</button>
 <div class="g me"><input id="name" maxlength="16" aria-label="ชื่อเล่น" placeholder="ชื่อเล่น" autocomplete="off"><input id="msg" maxlength="40" aria-label="คำอวยพร" placeholder="อวยพร (ทุกคนเห็น)" autocomplete="off"><button>ส่ง</button></div>
 </form>
@@ -119,9 +120,35 @@ let ac=null,noise=null,sound=false;
 function boom(d){if(!sound||!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();
   s.buffer=noise;f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(70,t+.8);
   v.gain.setValueAtTime(.35*d,t);v.gain.exponentialRampToValueAtTime(.001,t+1.1);s.connect(f).connect(v).connect(ac.destination);s.start(t);s.stop(t+1.2)}
-$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);
-  if(sound&&!ac)try{ac=new(window.AudioContext||webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate*1.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch{sound=false}
-  ac?.resume?.();boom(.6)};
+function audio(){
+  if(!ac){ac=new(window.AudioContext||webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate*1.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  ac.resume?.().catch?.(()=>{})}
+$('snd').onclick=()=>{sound=!sound;try{audio()}catch{sound=false}$('snd').setAttribute('aria-pressed',sound);boom(.6)};
+
+/* ---------- background music: Auld Lang Syne (traditional), synthesised ---------- */
+const BEAT=60/66,TUNE=[], // [midi note, beats], first note is the pickup
+  CHORDS=[[41,57,60,65],[36,55,60,64],[41,57,60,65],[46,58,62,65],[41,57,60,65],[36,55,60,64],[46,58,62,65],[41,57,60,65]];
+'60 1,65 1.5,65 .5,65 1,69 1,67 1.5,65 .5,67 1,69 1,65 1.5,65 .5,69 1,72 1,74 3,74 1,72 1.5,69 .5,69 1,65 1,67 1.5,65 .5,67 1,69 1,65 1.5,62 .5,62 1,60 1,65 3,74 1,72 1.5,69 .5,69 1,65 1,67 1.5,65 .5,67 1,74 1,72 1.5,69 .5,69 1,72 1,74 3,74 1,72 1.5,69 .5,69 1,65 1,67 1.5,65 .5,67 1,69 1,65 1.5,62 .5,62 1,60 1,65 3'.split(',').forEach(s=>TUNE.push(s.split(' ').map(Number)));
+const SONG=[];{let b=3;for(const[n,l]of TUNE){SONG.push([b,n+12,l+1.6,.12,0]);b+=l}
+  for(let v=0;v<2;v++)for(let i=0;i<16;i++){const q=CHORDS[i%8],at=4+v*64+i*4;SONG.push([at,q[0],4.4,.13,1]);for(const n of q.slice(1))SONG.push([at,n,4.8,.032,1]);
+    [1,2,3,2].forEach((k,j)=>SONG.push([at+j+(v?0:.5),q[k]+12,2,v?.07:.03,0]))} // second verse: harp only
+  SONG.sort((x,y)=>x[0]-y[0])}
+const LOOP=128*BEAT;let bus=null,playing=false,songAt=0,next=0,pump=0;
+function note(t,n,len,v,pad){const o=ac.createOscillator(),g=ac.createGain(),f=440*2**((n-69)/12),d=len*BEAT;o.type=pad?'triangle':'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(pad?.7:.012));pad?g.gain.linearRampToValueAtTime(0,t+d):g.gain.exponentialRampToValueAtTime(.0005,t+d);
+  o.connect(g).connect(bus);o.start(t);o.stop(t+d+.05);
+  if(!pad){const p=ac.createOscillator(),q=ac.createGain();p.frequency.value=f*4;q.gain.setValueAtTime(v*.18,t);q.gain.exponentialRampToValueAtTime(.0005,t+.35);p.connect(q).connect(bus);p.start(t);p.stop(t+.4)}}
+function fill(){while(true){if(next>=SONG.length){next=0;songAt+=LOOP}const s=SONG[next],t=songAt+s[0]*BEAT;if(t>ac.currentTime+2.5)return;if(t>=ac.currentTime)note(t,...s.slice(1));next++}}
+function music(on){
+  try{if(on)audio()}catch{on=false}
+  if(on===playing)return;playing=on;$('music').setAttribute('aria-pressed',on);clearInterval(pump);
+  if(on){bus=ac.createGain();bus.gain.value=.55;const e=ac.createDelay(1),w=ac.createGain();e.delayTime.value=.42;w.gain.value=.26;bus.connect(ac.destination);bus.connect(e).connect(w).connect(ac.destination);w.connect(e);
+    songAt=ac.currentTime+.15-3*BEAT;next=0;fill();pump=setInterval(fill,400)}
+  else if(bus){bus.gain.setTargetAtTime(0,ac.currentTime,.25);const old=bus;setTimeout(()=>old.disconnect(),2000)}}
+$('music').onclick=()=>{const on=!playing;store.set('music',on?'1':'0');music(on)};
+// browsers only allow sound after a tap, so the first tap anywhere starts it
+document.addEventListener('click',e=>{if(!e.target.closest('#music')&&store.get('music')!=='0')music(true)},{once:true});
+document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
 
 /* ---------- fireworks: every position is a function of time ---------- */
 let shells=[];const RISE=calm?0:.85;
